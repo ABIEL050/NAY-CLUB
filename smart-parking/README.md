@@ -1,41 +1,85 @@
-# 🅿️ Smart Parking Digital Twin Kampus
+<p align="center"><img src="./assets/banner.png" width="100%" alt="Smart Parking Digital Twin Kampus — Universitas Samudra, Langsa"></p>
 
-![Animasi petak parkir](public/assets/smart-parking.gif)
+<p align="center">
+  <img src="https://img.shields.io/badge/Mode-Simulasi%20web-0e765d?style=flat-square" alt="Simulasi web">
+  <img src="https://img.shields.io/badge/Backend-PHP%208.1%2B-626bb0?style=flat-square" alt="PHP 8.1+">
+  <img src="https://img.shields.io/badge/Database-MySQL%20%E2%80%A2%207%20tabel-28677e?style=flat-square" alt="MySQL, 7 tabel">
+  <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JS-405e67?style=flat-square" alt="HTML, CSS dan JavaScript">
+  <img src="https://img.shields.io/badge/Kapasitas-20%20slot-098357?style=flat-square" alt="20 slot">
+</p>
 
-Proyek Rekayasa Perangkat Lunak Universitas Samudra, Langsa. Pengunjung melihat denah 10 petak mobil dan 10 petak motor tanpa akun. Setiap browser membaca status yang sama dari MySQL, dengan pembaruan sekitar dua detik.
+<p align="center"><a href="./sprint-1/panduan-proyek.md">Panduan Proyek</a> · <a href="./sprint-1/rancangan-sistem.md">Rancangan Sistem</a> · <a href="./sprint-1/rancangan-ui-ux.md">Rancangan UI/UX</a> · <a href="./sprint-1/function-point.md">Function Point</a> · <a href="./sprint-1/kerangka-dasar.md">Kerangka Dasar</a> · <a href="./sprint-2/README.md">Galeri 8 Diagram (Sprint 2)</a></p>
 
-## Pemasangan sekali di Laragon (Windows)
+---
 
-1. Ekstrak folder **smart-parking** ke **C:\laragon\www**. Pastikan ada file **C:\laragon\www\smart-parking\index.php**. Gunakan Apache dan MySQL lalu klik **Start All**. Jika Laragon dipasang di drive lain, gunakan folder www pada instalasi tersebut.
-2. Gunakan database **smart_parking** yang sudah ada. Untuk pemasangan pertama, buat database kosong bernama smart_parking di phpMyAdmin. Tutup worker versi lama jika sebelumnya dijalankan. Simpan cadangan database sebelum peningkatan versi.
-3. Pada laptop pengelola buka **http://localhost/smart-parking/public/pasang.php**. Masukkan kredensial MySQL lokal (ikuti pengaturan Laragon) serta password yang dipilih untuk login Muhammad Nabil. Klik **Aktifkan admin utama**. Pemasang mengimpor skema, menambahkan tabel persetujuan, dan menyimpan konfigurasi lokal secara otomatis. Jika menyalin config.php lama, gunakan akun database dengan izin membuat tabel saat peningkatan.
-4. Klik **Buka Smart Parking**, pilih **Login Admin**, lalu gunakan **nabildafran@gmail.com** dan password admin tadi. Pemasangan hanya dapat dilakukan melalui localhost dan aktivasi terkunci setelah berhasil.
-5. Untuk menjalankan simulasi walaupun semua tab ditutup, klik dua kali **Aktifkan-Simulasi-Latar.vbs** di File Explorer sekali pada laptop Laragon. Ini memasang pintasan **Smart Parking Worker** di folder Startup pengguna Windows dan menjalankan worker tanpa jendela terminal. Untuk membatalkan mulai otomatis, hapus pintasan melalui **Win + R → shell:startup**. Tanpa worker latar, simulasi masih berjalan saat halaman terbuka melalui permintaan pembaruan browser. Tanpa browser dan worker, kejadian baru akan menunggu hingga pembaruan berikutnya.
+> [!NOTE]
+> **Smart Parking Digital Twin Kampus** menampilkan keadaan 20 petak di Universitas Samudra, Langsa. Kendaraan dan pelat nomor berasal dari simulasi perangkat lunak. Pengunjung dapat membuka denah tanpa akun. Browser mengambil status dari MySQL melalui PHP kira-kira setiap dua detik.
 
-## Pemakaian sehari-hari
+## ✨ Fitur & Prinsip Arsitektur
 
-Hidupkan Laragon, klik **Start All**, lalu buka **http://localhost/smart-parking/**. Simpan alamat ini sebagai bookmark. Admin menekan **Mulai Simulasi** untuk memulai pergerakan kendaraan. Perangkat lain pada Wi-Fi yang sama dapat mengakses **http://IP-LAPTOP/smart-parking/** jika jaringan dan firewall mengizinkan akses ke Apache. Ganti IP-LAPTOP dengan alamat IPv4 laptop Laragon.
+- **Satu denah untuk publik dan admin.** Sepuluh petak motor berada di kiri dan sepuluh petak mobil di kanan. Akun admin membuka detail pelat, waktu masuk, serta kontrol petak.
+- **Kejadian tercatat dalam transaksi.** Perubahan slot, log kejadian dan rekap harian disimpan bersama. Perintah Reset menjeda simulasi, mengosongkan petak dan mempertahankan riwayat.
+- **Register Perdana melalui Login Admin.** Saat instalasi lokal belum memiliki pemilik, pengelola mengisi username, email, password dan konfirmasi. Pendaftar berikutnya menunggu keputusan admin utama. Hasil diterima atau ditolak tampil pada sesi pemohon.
+- **Laporan harian WIB.** Pilih tanggal untuk melihat semua kendaraan masuk dalam halaman berisi hingga 50 baris, grafik masuk/keluar per jam, rekap jenis dan lima slot terpopuler. CSV dapat memuat seluruh kejadian atau khusus kendaraan masuk.
+- **Menjalankan aplikasi.** Pada laptop Laragon, letakkan proyek aplikasi di folder `www/smart-parking`, jalankan Apache dan MySQL, lalu siapkan database `smart_parking`. Buka `http://localhost/smart-parking/public/index.html`. Untuk simulasi saat tab ditutup, instalasi Windows menyediakan `Aktifkan-Simulasi-Latar.vbs`.
 
-## Akun dan persetujuan
+## 🚦 Indikator Status Slot (`M-01`–`M-10` dan `C-01`–`C-10`)
 
-- **Admin utama** adalah Muhammad Nabil. Jika emailnya sudah terdaftar pada versi sebelumnya, pemasang menggunakan kembali ID akun itu dan mengatur password yang dimasukkan saat pemasangan. Password disimpan sebagai hash.
-- **Register** meminta username, email, password, dan konfirmasi. Setelah pendaftaran tersimpan di MySQL, statusnya **menunggu**. Pendaftaran baru maupun akun lama selain Nabil membutuhkan persetujuan.
-- Hanya Nabil yang melihat **Permintaan Admin** dan dapat **Setujui** atau **Tolak**. Anggota yang disetujui bisa langsung login dan mengelola parkir. Pemohon yang ditolak atau menunggu tidak memperoleh sesi admin. Persetujuan dilakukan di dashboard.
+| Status | Warna Denah | Sumber Perubahan | Keterangan |
+| --- | --- | --- | --- |
+| Kosong · `empty` | Hijau | Awal instalasi, Keluar, Selesai atau Reset | Slot dapat menerima kendaraan. |
+| Terisi · `occupied` | Merah | Masuk melalui simulasi atau perintah Isi slot | Ikon kendaraan tampil sesuai jenis slot. |
+| Dalam perbaikan · `maintenance` | Oranye | Penjadwalan otomatis atau perintah Mulai perbaikan | Satu slot sekaligus selama 5–7 menit. Slot tersedia lagi saat perbaikan selesai atau admin menekan Reset. |
 
-## Denah dan laporan
+## 👥 Tim Pengembang (Universitas Samudra)
 
-Hijau menandakan kosong, merah terisi, dan oranye menunjukkan perbaikan selama 5–7 menit. Admin dapat mendemonstrasikan perbaikan melalui detail petak kosong. Peluang perbaikan otomatis dijadwalkan setiap 20–30 menit selama simulasi aktif. Simulasi menjaga maksimal satu perbaikan sekaligus. Laporan tanggal WIB dan ekspor CSV menyertakan kejadian sepanjang hari. Reset mengosongkan slot dan mempertahankan riwayat.
+| No | Nama Lengkap | NIM | Fokus Peran |
+| --- | --- | --- | --- |
+| 1 | Muhammad Nabil | 240504087 | Backend PHP, akun dan penyimpanan MySQL |
+| 2 | Ariel Rizky Ardiansyah | 240504082 | Antarmuka web, denah dan dokumentasi diagram |
+| 3 | Yana Putra Hamdalah | 240504079 | Simulasi kendaraan dan skenario pengujian |
 
-## Uji demo
+Tabel ini memuat pembagian fokus kerja untuk dua sprint.
 
-Buka denah publik di jendela privat. Daftarkan akun anggota. Sebelum persetujuan, login akan menampilkan status menunggu. Masuk sebagai Nabil di jendela lain, setujui anggota, lalu coba login anggota kembali. Uji juga penolakan menggunakan akun berbeda. Setelah admin memulai simulasi, perhatikan perubahan kode slot yang sama di kedua jendela.
+## 📂 Struktur Repositori
 
-## Tim
+Susunan berkas dokumentasi Sprint 1–2 yang disertakan dalam paket ini.
 
-| Nama | NIM | GitHub |
-| --- | --- | --- |
-| Muhammad Nabil | 240504087 | [@ABIEL050](https://github.com/ABIEL050) |
-| Yana Putra Hamdalah | 240504079 | [@yanpha30](https://github.com/yanpha30) |
-| Ariel Rizky Ardiansyah | 240504082 | [@arielrizky](https://github.com/arielrizky) |
+```text
+smart-parking/
+  README.md
+  assets/
+    banner.png
+  sprint-1/
+    panduan-proyek.md
+    rancangan-sistem.md
+    rancangan-ui-ux.md
+    function-point.md
+    kerangka-dasar.md
+  sprint-2/
+    README.md
+    context-diagram.png
+    use-case-diagram.png
+    activity-diagram.png
+    sequence-diagram.png
+    class-diagram.png
+    state-diagram.png
+    deployment-diagram.png
+    component-diagram.png
+```
 
-Untuk GitHub, unggah sumber proyek. File server/config.php berisi konfigurasi lokal dan dikecualikan oleh .gitignore. Gunakan PHP 8.1+ dengan PDO MySQL dan MySQL 8. Folder docs/prototipe-awal berisi dokumen iterasi pertama.
+## 🖼️ Cuplikan Arsitektur (Sprint 2)
+
+<details open>
+<summary>Context Diagram dan Component Diagram</summary>
+<p align="center"><img src="./sprint-2/context-diagram.png" alt="Context Diagram Smart Parking" width="96%"></p>
+<p align="center"><img src="./sprint-2/component-diagram.png" alt="Component Diagram Smart Parking" width="96%"></p>
+</details>
+
+Lihat urutan dan penjelasan lengkap pada [galeri Sprint 2](./sprint-2/README.md).
+
+## 🚀 Roadmap & Progres Sprint
+
+- [x] **Sprint 1 — Analisis dan fondasi sistem.** Lima dokumen mencakup kebutuhan, rancangan sistem, UI/UX, estimasi Function Point dan contoh kode.
+- [x] **Sprint 2 — Pemodelan sistem.** Delapan diagram mendokumentasikan perilaku, data dan penempatan komponen.
+- [ ] **Sprint 3 — Implementasi dan demo.** Sumber website sudah tersedia dalam paket aplikasi. Bukti demo dan hasil pengujian Sprint 3 berada di luar cakupan dokumentasi ini.
